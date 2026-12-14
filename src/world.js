@@ -22,7 +22,7 @@ function repeatVoice(){if(mute){voice.pause();return}if(!main.hidden)say(i);else
 function resetView(k){
  clearTimeout(timer);clearTimeout(winTimer);dragCleanup();stopDemo();voice.onended=null;voice.pause();pid=null;mode=k;finished=false;
  document.body.className=k==='map'?'island':k;
- $('back').hidden=false;main.hidden=true;$('world').hidden=k!=='map';
+ setupBack($('back'));$('back').hidden=false;main.hidden=true;$('world').hidden=k!=='map';
  stage.hidden=false;stage.innerHTML='';$('cheer').hidden=true;save();
 }
 function action(parent,id,html,fn,cls=''){

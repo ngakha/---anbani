@@ -1,4 +1,4 @@
-﻿
+
 const gardenArt={
  carrot:group(pathArt('M42 37Q10 6 27 3Q37 0 46 24Q42 -2 56 2Q65 4 57 26Q75 5 82 14Q88 24 56 41Z','#30b769')+pathArt('M25 46C20 24 77 22 76 44Q74 72 54 96Q49 102 43 94Q28 73 25 46Z','#ff8024','#df5918',3)+pathArt('M27 45Q31 29 55 32L43 85Q30 64 27 45','#ffa836')+pathArt('M31 51L44 49M59 63L70 60M40 76L49 75','none','#e56819',4),0,0),
  apple:pathArt('M50 32Q52 15 43 9','none','#853f37',6)+pathArt('M51 25Q54 1 84 7Q79 27 51 25','#0fbc73')+pathArt('M50 31C-7 6 5 95 39 94Q50 90 61 94C96 96 109 5 50 31','#ef3d5c','#cc2445',3)+oval(38,54,23,26,'#ff5558')+oval(31,48,6,10,'#fff9'),
@@ -42,6 +42,7 @@ function hub(announce=true){
  action('stage','numbers',bay(true)+'<span>რიცხვები '+icon('next')+'</span>',()=>numberMap(),'bay');
  action('stage','artBay',studioBay()+'<span>ფერები და ფორმები '+icon('next')+'</span>',studioMap,'bay');
  action('stage','animals',animalBay()+'<span>ცხოველები '+icon('next')+'</span>',animalMap,'bay');
+ action('stage','logicBay',logicBay()+'<span>ლოგიკა '+icon('next')+'</span>',logicMap,'bay');
  action('stage','sailor','<div id="boat">'+foxArt.replaceAll('id="','id="sea-').replaceAll('url(#','url(#sea-')+'</div><span>სად წავიდეთ?</span>',()=>speak('worlds'));
  if(announce)speak('worlds');else sounds=['worlds']
 }
@@ -132,16 +133,3 @@ function completeNumber(j,n){
  speak(end?'tenDone':halfway?'fiveDone':'win'+state.stars%4)
  },1200)
 }
-$('back').onclick=()=>{
- if(mode==='room'){if(returnArea==='farm')animalMap();else if(returnArea==='studio')studioMap();else if(returnArea==='math')numberMap();else if(returnArea==='hub')hub();else map()}
- else if(mode==='map'||mode==='math'||mode==='studio')hub();
- else if(mode==='farm')hub();
- else if(farmModes.includes(mode))animalMap();
- else if(studioModes.includes(mode))studioMap();
- else if(numberGames.includes(mode))numberMap();
- else map()
-};
-hub(false);
-
-
-
