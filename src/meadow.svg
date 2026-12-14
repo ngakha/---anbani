@@ -1,0 +1,32 @@
+﻿<svg viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#73d8fc"/><stop offset=".65" stop-color="#cff7fe"/><stop offset="1" stop-color="#fff9c5"/></linearGradient>
+<linearGradient id="grass" x2=".1" y2="1"><stop stop-color="#cbef65"/><stop offset="1" stop-color="#79d952"/></linearGradient>
+<linearGradient id="green" x2=".1" y2="1"><stop stop-color="#9ee957"/><stop offset="1" stop-color="#48bf70"/></linearGradient>
+<g id="cloud"><path d="M24 71C-14 65 -4 24 32 32C41 -11 100 -9 104 24Q136 10 146 43C181 34 190 68 161 71Z" fill="#c5f4ff"/><path d="M24 64C-14 59 -4 20 32 27C41 -16 100 -13 104 19Q136 5 146 38C181 29 190 62 161 64Z" fill="#fff"/></g>
+<g id="bud"><path d="M0 0Q-8 -18 -19 -12Q-24 -7 0 0Q-9 -31 0 -29Q9 -30 3 -4Q14 -28 21 -19T0 0" fill="#51b956"/></g>
+<g id="bush"><path d="M0 56C-9 9 41 -10 60 16C72 -18 136 -14 136 36C184 6 202 50 200 73Q119 85 0 56" fill="#3fbd82"/><path d="M4 34Q23 -7 60 16Q89 -22 119 8Q82 -1 68 35Q38 8 4 34" fill="#85e37a"/></g>
+<g id="flower"><path d="M0 0L4 38Q-12 20 -24 29Q-15 46 7 43Q32 35 25 18Q11 16 7 32L3 0" fill="#259e60"/><g fill="#fff"><ellipse cy="-11" rx="8" ry="12"/><ellipse cy="11" rx="8" ry="12"/><ellipse cx="12" rx="12" ry="8"/><ellipse cx="-12" rx="12" ry="8"/></g><circle r="9" fill="#ffac16"/><circle cy="-2" r="7" fill="#ffda3e"/></g>
+<path id="shine" d="M0 -15Q2 -2 13 0Q2 2 0 15Q-3 2 -13 0Q-2 -2 0 -15" fill="white"/>
+<g id="tree"><path d="M-9 -9L-17 126H16L9 0" fill="#ad6446"/><path d="M1 10L-3 125H9L6 10" fill="#db8c55"/><path d="M-69 -25C-73 -78 -42 -151 0 -152C45 -153 73 -72 69 -24C62 40 -55 47 -69 -25" fill="url(#green)"/><path d="M-54 -57Q-44 -118 -4 -132" fill="none" stroke="#c1f873" stroke-width="16" stroke-linecap="round"/><path d="M-55 -14Q1 6 63 -48Q68 45 -31 17" fill="#37af68" opacity=".45"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1440V900H0Z"/>
+<g fill="none" opacity=".83" stroke-width="17"><path d="M-80 377A253 253 0 0 1 426 377" stroke="#ff8da2"/><path d="M-64 377A237 237 0 0 1 410 377" stroke="#ffb065"/><path d="M-48 377A221 221 0 0 1 394 377" stroke="#ffe569"/><path d="M-32 377A205 205 0 0 1 378 377" stroke="#7de694"/><path d="M-16 377A189 189 0 0 1 362 377" stroke="#71bdff"/><path d="M0 377A173 173 0 0 1 346 377" stroke="#baa4fa"/></g>
+<use href="#cloud" transform="translate(-97 208) scale(1.42)"/><use href="#cloud" transform="translate(274 126) scale(.99)"/>
+<use href="#cloud" transform="translate(1021 175) scale(1.24)"/><use href="#cloud" transform="translate(1325 242) scale(1.23)"/>
+<use href="#cloud" transform="translate(1267 414) scale(.67)" opacity=".78"/>
+<use href="#cloud" transform="translate(-31 431) scale(.71)" opacity=".7"/>
+<use href="#shine" x="316" y="73"/><use href="#shine" x="92" y="387"/><use href="#shine" x="1309" y="153"/><use href="#shine" x="1133" y="350"/><use href="#shine" x="976" y="56"/>
+<path d="M0 585Q185 462 416 614T986 630Q1324 402 1440 541V900H0" fill="#7ddcc0"/>
+<path d="M0 634Q166 485 387 648T951 641Q1246 474 1440 608V900H0" fill="#9de67d"/>
+<use href="#tree" transform="translate(1380 544) scale(1.3)"/><use href="#tree" transform="translate(1306 597) scale(.78)"/>
+<use href="#tree" transform="translate(6 551) scale(.9)"/>
+<path d="M0 635C286 534 725 809 1134 634Q1299 594 1440 662V900H0" fill="url(#green)"/>
+<use href="#bush" transform="translate(-41 594)"/><use href="#bush" transform="translate(1246 629) scale(1.3)"/>
+<path d="M0 721C348 591 790 813 1113 709Q1320 653 1440 722V900H0" fill="url(#grass)"/>
+<path d="M0 813Q234 742 465 814T890 823Q1254 710 1440 794V900H0" fill="#63cd60" opacity=".48"/>
+<g opacity=".8"><use href="#bud" x="248" y="770"/><use href="#bud" x="1259" y="739"/><use href="#bud" x="92" y="845"/><use href="#bud" x="1370" y="862"/><use href="#bud" x="362" y="857"/><use href="#bud" x="1024" y="844"/></g>
+<use href="#flower" transform="translate(77 755) rotate(-17) scale(.92)"/><use href="#flower" transform="translate(119 781) rotate(22) scale(.53)"/><use href="#flower" transform="translate(295 830) rotate(13) scale(.73)"/>
+<use href="#flower" transform="translate(1334 758) rotate(12)"/><use href="#flower" transform="translate(1294 775) rotate(-22) scale(.55)"/><use href="#flower" transform="translate(1132 819) rotate(-9) scale(.67)"/>
+<g fill="#fff593"><ellipse cx="200" cy="828" rx="13" ry="6"/><ellipse cx="230" cy="818" rx="7" ry="4"/><ellipse cx="1200" cy="779" rx="11" ry="6"/><ellipse cx="1217" cy="794" rx="6" ry="4"/></g>
+</svg>
