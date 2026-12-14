@@ -21,6 +21,7 @@ const farmstead=(()=>{
  const sites=[[87,348],[380,340],[655,346],[854,271],[100,672],[816,677],[1145,749],[473,713]];
  const livestock=['ქათამი','ძროხა','ცხვარი','ბაჭია'];
  const z=state.garden??={plots:Array(8).fill(null),bag:Array(10).fill(0),stock:[0,0,0,0],trees:{},seed:0,built:{},decor:{},roof:0,q:0,progress:0};
+ const cooking=makeKitchen(z,draw);
  let placing=null,moving=null,effects,wind=null;
  const at=(x,y,width,height)=>'left:'+x/14.4+'%;top:'+y/8.8+'%;width:'+width/14.4+'%;height:'+height/8.8+'%';
  const buttonAt=(id,x,y,width,height,html,title,click,cls='')=>{
@@ -67,7 +68,7 @@ const farmstead=(()=>{
  }else{tone(638,830,.16,.065);clip='num'+z.progress}
  }
  if(stars)burst(x+47,y-32,'⭐');
- draw();if(clip==='fieldWin')speak(clip,quests[z.q][0]);else if(clip)speak(clip)
+ draw();if($('openCook')?.classList.contains('returnCook'))speak('kitchenReturn');else if(clip==='fieldWin')speak(clip,quests[z.q][0]);else if(clip)speak(clip)
  }
  function draw(){
  save();
@@ -105,10 +106,13 @@ const farmstead=(()=>{
  dock('seedBag',crop(z.seed),'თესლი',seedMenu);
  dock('barnMenu',mini(a.hammer),'აშენება',buildMenu);
  dock('pantry',mini(a.basket),'კალათა',pantry);
+ dock('openCook',cooking.chef,'სამზარეულო',cooking.open);
+ cooking.guide();
  dock('askFox',icon('sound'),'დავალება',questHelp);
  sounds=[q[0]]
  }
  function questHelp(){
+ cooking.stop();
  const q=quests[z.q];placing=null;moving=null;draw();speak(q[0]);
  if(q[2]==='letter'){
  panel('ბაჭია');$('choices').insertAdjacentHTML('beforeend','<div class="babyQuiz">'+picture('bunny')+'</div>');
@@ -188,7 +192,7 @@ const farmstead=(()=>{
  panel('რა დავთესოთ?');speak('seedBag');
  seeds.slice(0,7).forEach((name,i)=>{
  action('choices','seed'+i,crop(i)+'<span>'+name+'</span>',()=>{
- z.seed=i;close();draw();speak('gardenItem'+i,'fieldPick')
+ cooking.stop();z.seed=i;close();draw();speak('gardenItem'+i,'fieldPick')
  },z.seed===i?'seedSelected':'')
  })
  }
