@@ -37,7 +37,7 @@ function seaScene(){
 let returnArea='hub';
 function hub(announce=true){
  guided=false;resetView('hub');returnArea='hub';$('back').hidden=true;
- stage.innerHTML=seaScene()+'<h1><span>ფუნჯი</span> და მეგობრები</h1>';
+ stage.innerHTML=seaScene()+'<h1><span>სანდრის</span> სამყარო</h1>';
  action('stage','alphabet',bay(false)+'<span>ანბანი '+icon('next')+'</span>',()=>map(),'bay');
  action('stage','numbers',bay(true)+'<span>რიცხვები '+icon('next')+'</span>',()=>numberMap(),'bay');
  action('stage','artBay',studioBay()+'<span>ფერები და ფორმები '+icon('next')+'</span>',studioMap,'bay');
