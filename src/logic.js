@@ -1,4 +1,4 @@
-﻿const logicModes=['maze','differences','shadows','odd'];
+const logicModes=['maze','differences','shadows','odd'];
 const circuits=[
  ['S...G','##.##','...##'],
  ['S#..G','...#.','.#.##'],
@@ -144,6 +144,7 @@ function choosePicture(j,l,win){
  const correct=q===answer;
  const b=action('taskBox','pick'+q,shadow?art[correct?l:others.pop()]:oddImage(l,correct,q),()=>{
  if(finished)return;
+ if(shadow)remember('shadow',l,correct);
  if(correct){b.classList.add('picked');win()}
  else{miss(b);if(++misses===2){$('pick'+answer).classList.add('glow');say('logicHint')}}
  });

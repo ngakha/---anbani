@@ -1,4 +1,4 @@
-﻿const farmModes=['voices','homes','meals','families'];
+const farmModes=['voices','homes','meals','families'];
 const farmNames=['ძაღლი','კატა','ძროხა','ცხვარი','ბაყაყი','მამალი'];
 const farmLabels=[
  farmNames,
@@ -98,6 +98,7 @@ function animalPlay(j,lessonMode){
  const label=farmLabels[j][v];
  const option=action('tray','animalChoice'+v,farmImage(j,v)+'<span>'+label+'</span>',()=>{
  if(finished)return;
+ if(j===0)remember('animal',n,v===n);
  if(v!==n){
  miss(option);
  if(++misses>=2)$('animalChoice'+n).classList.add('suggest');

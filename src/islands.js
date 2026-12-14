@@ -43,7 +43,7 @@ function hub(announce=true){
  action('stage','artBay',studioBay()+'<span>ფერები და ფორმები '+icon('next')+'</span>',studioMap,'bay');
  action('stage','animals',animalBay()+'<span>ცხოველები '+icon('next')+'</span>',animalMap,'bay');
  action('stage','logicBay',logicBay()+'<span>ლოგიკა '+icon('next')+'</span>',logicMap,'bay');
- action('stage','sailor','<div id="boat">'+foxArt.replaceAll('id="','id="sea-').replaceAll('url(#','url(#sea-')+'</div><span>სად წავიდეთ?</span>',()=>speak('worlds'));
+ action('stage','sailor','<div id="boat">'+foxArt.replaceAll('id="','id="sea-').replaceAll('url(#','url(#sea-')+'</div><span>⭐ '+(record.used?.length||record.pending?'გავაგრძელოთ':'გავიმეოროთ')+'</span>',practice);
  if(announce)speak('worlds');else sounds=['worlds']
 }
 const numberGames=['chicks','carrots','compare'];
@@ -79,7 +79,7 @@ function numbersGame(j,lessonMode){
  for(const v of choices){
  const option=action('result','answer'+v,v,()=>{
  if(finished)return;
- if(v===n){completeNumber(j,n);return}
+ remember('number',n,v===n);if(v===n){completeNumber(j,n);return}
  miss(option);say(total<n?'hintCount':'num'+n);
  if(total===n)$('answer'+n).classList.add('hinted')
  })

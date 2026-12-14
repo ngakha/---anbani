@@ -20,13 +20,14 @@ function soundQueue(keys){
 }
 function repeatVoice(){if(mute){voice.pause();return}if(!main.hidden)say(i);else if(sounds.length)soundQueue(sounds);else say('map')}
 function resetView(k){
+ attempted=new Set();
  clearTimeout(timer);clearTimeout(winTimer);dragCleanup();stopDemo();voice.onended=null;voice.pause();pid=null;mode=k;finished=false;
  document.body.className=k==='map'?'island':k;
  setupBack($('back'));$('back').hidden=false;main.hidden=true;$('world').hidden=k!=='map';
  stage.hidden=false;stage.innerHTML='';$('cheer').hidden=true;save();
 }
 function action(parent,id,html,fn,cls=''){
- let b=button(parent,'',fn);b.removeAttribute('aria-label');b.id=id;b.className=cls;b.innerHTML=html;return b
+ let b=button(parent,'',fn);b.removeAttribute('aria-label');b.id=id;b.className=cls;if(id==='toMap')setupBack(b);else b.innerHTML=html;return b
 }
 const foxArt=$('fox').innerHTML;
 function avatar(){
@@ -112,7 +113,7 @@ function play(k,g=false){
  const a=document.createElement('div');a.id='answers';stage.append(a);
  choices.forEach((v,j)=>{
  const b=action('answers','choice'+j,(sea?svg(fishArt([red,blue,'#ff9c34'][j])):'')+'<em>'+letters[v][0]+'</em>',()=>{
- if(finished||a.classList.contains('busy'))return;if(v===target){a.classList.add('busy');b.classList.add('pop');timer=setTimeout(success,330)}else miss(b)
+ if(finished||a.classList.contains('busy'))return;remember('letter',target,v===target);if(v===target){a.classList.add('busy');b.classList.add('pop');timer=setTimeout(success,330)}else miss(b)
  },'choice');
  b.style.setProperty('--c',[red,purple,'#00ad97'][j]);b.style.animationDelay=-j+'s';
  if(dark)b.style.marginTop=[-10,15,-4][j]+'vh';
@@ -204,4 +205,5 @@ function room(announce=true){
  });
  if(announce)speak('room');else sounds=['room']
 }
+
 

@@ -1,0 +1,18 @@
+﻿.hub #sailor span{font-size:1em;gap:.5em;white-space:nowrap;background:#ffdc52;border:.17em solid white;box-shadow:0 .18em #f09727;color:#613492;padding:.45em .8em}
+.practice #practiceStars{font-size:1.6em;letter-spacing:.2em;line-height:1;color:#9561df}
+.practice #sample,.practice #tray{gap:1em}
+.practice #sample button{height:6em;width:6em;background:transparent;box-shadow:none}
+.practice #sample .audioCue{color:white;background:#8551ed;box-shadow:0 .22em #6940ae;border-radius:50%}
+.practice #sample .audioCue svg{height:55%;width:55%}
+.practice #sample .shadow svg{filter:brightness(0) opacity(.77)}
+.practice #artPanel #tray button{height:7.3em;width:8.6em}
+.practice #artPanel #tray button:is(.letter,.number),.practice #sample .letter:not(.audioCue){font-size:4em;line-height:1;width:2.1em;height:1.75em;border-radius:.33em;box-shadow:0 .09em #dacbfa}
+.practice #artPanel #tray button.letter,.practice #sample .letter:not(.audioCue){padding-bottom:.25em}
+.practice #sample .letter:not(.audioCue){color:#7846da;box-shadow:none}
+.practice #sample.apples{max-width:27em;flex-wrap:wrap;gap:.3em}
+.practice #sample.apples button{width:4.8em;height:4.1em;position:relative}
+.practice #sample.apples b{position:absolute;top:.3em;right:0;color:white;background:#7636b9;padding:.04em .3em;border-radius:1em}
+.practice #tray button:disabled{opacity:.45}
+.practice #tray button.suggest{outline:.28rem dashed #01b580}
+.practice #artPanel{height:76%;top:17%}
+@media(max-aspect-ratio:1/1){.practice #artPanel{height:55%;top:25%}.hub #sailor span{font-size:.88em}}

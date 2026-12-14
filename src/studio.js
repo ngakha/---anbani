@@ -1,4 +1,4 @@
-﻿const paints=['#ed3247','#ffd41c','#246ef5','#ff8924','#12b76b','#9142d9'];
+const paints=['#ed3247','#ffd41c','#246ef5','#ff8924','#12b76b','#9142d9'];
 const colourNames='წითელი ყვითელი ლურჯი ნარინჯისფერი მწვანე იისფერი'.split(' ');
 const shapeNames='წრე სამკუთხედი კვადრატი მართკუთხედი ოვალი ვარსკვლავი'.split(' ');
 const studioModes=['spot','blend','match','sequence'];
@@ -55,7 +55,7 @@ function studioPlay(j,courseMode){
   for(const c of options){
    const b=action('tray','swatch'+c,dropArt(c),()=>{
     if(finished)return;
-    if(c===level){b.classList.add('picked');correct('colour'+c)}
+    remember('colour',level,c===level);if(c===level){b.classList.add('picked');correct('colour'+c)}
     else{miss(b);soundQueue(['colour'+c,'look'+level])}
    });
    b.setAttribute('aria-label',colourNames[c])
@@ -97,6 +97,7 @@ function studioPlay(j,courseMode){
   let selected=null,placed=0;
   function place(k){
    if(!selected||finished||$('hole'+k).disabled)return;
+   remember('shape',Number(selected.id.slice(4)),selected.id==='form'+k);
    if(selected.id!=='form'+k){miss($('hole'+k));say('figure'+k);return}
    const hole=$('hole'+k);hole.disabled=true;hole.innerHTML=selected.innerHTML;
    selected.disabled=true;selected.style.visibility='hidden';selected=null;

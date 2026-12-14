@@ -1,5 +1,6 @@
-﻿const areas=['map','math','studio','farm','logic'];
+const areas=['map','math','studio','farm','logic'];
 function destination(){
+ if(mode==='practice')return 'hub';
  if(mode==='room')return returnArea;
  if(areas.includes(mode)||mode==='hub')return 'hub';
  if(logicModes.includes(mode))return 'logic';
