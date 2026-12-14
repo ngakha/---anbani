@@ -11,6 +11,7 @@ with sync_playwright() as pw:
  ev('document.fonts.ready')
  tap=p.tap
  tap('#sound')
+ tap('#alphabet')
  tap('#lesson')
  tap('#learnNext')
  def draw():
@@ -40,6 +41,7 @@ with sync_playwright() as pw:
  p.reload()
  assert ev("state.names[2]==='ლილო'&&state.level===1&&state.wear.hat==='🎓'")
  tap('#sound')
+ tap('#alphabet')
  for game in ['fish','forest']:
   tap('#play-'+game)
   answer()

@@ -22,7 +22,7 @@ function repeatVoice(){if(mute){voice.pause();return}if(!main.hidden)say(i);else
 function resetView(k){
  clearTimeout(timer);clearTimeout(winTimer);dragCleanup();stopDemo();voice.onended=null;voice.pause();pid=null;mode=k;finished=false;
  document.body.className=k==='map'?'island':k;
- $('back').hidden=k==='map';main.hidden=true;$('world').hidden=k!=='map';
+ $('back').hidden=false;main.hidden=true;$('world').hidden=k!=='map';
  stage.hidden=false;stage.innerHTML='';$('cheer').hidden=true;save();
 }
 function action(parent,id,html,fn,cls=''){
@@ -34,7 +34,7 @@ function avatar(){
 }
 $('world').innerHTML='<svg viewBox="0 0 1360 900" preserveAspectRatio="none">'+landscape()+'</svg>';
 function map(announce=true){
- guided=false;resetView('map');
+ returnArea='alphabet';guided=false;resetView('map');
  Object.keys(games).forEach((k,j)=>{
  let b=action('stage','play-'+k,illustration(k)+'<span>'+games[k]+'</span>',()=>play(k),'place');
  b.style.left=[25,50,75][j%3]+'%';b.style.top=[24,49,74][Math.floor(j/3)]+'%';b.style.animationDelay=-j*.4+'s';
@@ -43,7 +43,7 @@ function map(announce=true){
  const home=action('stage','myPet',avatar()+'<span></span>',()=>room());home.lastChild.textContent=state.names[state.pet];
  if(announce)speak('map');else sounds=['map']
 }
-$('back').onclick=()=>map();$('house').onclick=()=>room();
+$('house').onclick=()=>room();
 function lesson(){
  const k=course[state.step];
  play(k,true)
@@ -204,4 +204,4 @@ function room(announce=true){
  });
  if(announce)speak('room');else sounds=['room']
 }
-map(false);
+
