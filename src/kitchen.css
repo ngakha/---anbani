@@ -1,0 +1,40 @@
+﻿#farmDock #openCook{background:#ff9b94;box-shadow:inset 0 -.2em #e67178;color:#5b2346}
+#farmDock #openCook.returnCook{background:#5aebae;box-shadow:0 0 0 .22em #ffc443}
+#ranch .cookGuide .fieldMark{outline:.23em solid #ffac14}
+#farmPanel:has(#cook){width:min(84vw,46em);background:#fff9ed;border-color:#ffe4ab;box-shadow:0 .35em #da824a;padding:1em 1.5em 1.45em}
+#cookTop,#cookNav,#worktop,#foodList,#mixArea,#served,#spoonDots,.recipeNeeds{display:flex;align-items:center;justify-content:center;gap:1em}
+#cookTop button{background:#ffe5ba;color:#7f3b33;box-shadow:none;padding:0 1em;height:2.4em;font-size:1.2em}
+#worktop{margin:1.45em auto;min-height:14em}
+#cookNav button{background:#8753e7;color:white;box-shadow:0 .18em #613fb0;padding:0 1em}
+#cookNav #leaveCook{color:#574181;background:#ece6ff;box-shadow:0 .18em #d4c9f7}
+#cookNav svg{width:1.7em;height:1.7em}
+#worktop .recipe{position:relative;background:white;border-radius:1.35em;flex-direction:column;width:23%;height:15em;box-shadow:0 .26em #f2c89c;border:.11em solid #ffe3cf;gap:.55em}
+#worktop .recipe.inStock{background:#edfff1;border-color:#83deab;box-shadow:0 .26em #71c690}
+#worktop .recipe>svg{width:90%;height:6.7em}
+#worktop .recipe span{font-size:.87em;min-height:3em;display:grid;place-items:center}
+#worktop .recipe b{position:absolute;right:-.42em;top:-.5em;padding:.12em .6em;border-radius:2em;background:#1cb47e;color:white}
+.recipeNeeds{gap:.1em;background:#fff2d7;padding:.4em;border-radius:2em}
+.recipeNeeds svg{width:2.05em;height:2.05em}
+#foodList,#mixArea,#served{flex-direction:column}
+#foodList{width:54%}
+#foodList button{width:100%;height:4.8em;border-radius:1em;background:white;padding:0 .8em;gap:.5em;box-shadow:0 .23em #efc78d}
+#foodList button>svg{width:3.6em;height:3.6em}
+#foodList button span{font-size:.91em}
+#foodList button b{margin-left:auto;white-space:nowrap}
+#foodList button small{position:static;font-size:1em;display:flex;align-items:center;justify-content:center;min-width:1.9em;height:1.9em;padding:0 .3em;color:#713628}
+#foodList button.missing{background:#ffe3d4}
+#foodList button.filled{background:#baf5da;box-shadow:0 .23em #73d6b2}
+#foodList .filled small{background:#128667;color:white}
+#foodList .nextFood{outline:.16em solid #f3ab21}
+#mixArea{width:42%;gap:.6em}
+#spoon{width:12em;height:12em;touch-action:none;box-shadow:none;background:#ffebc2}
+#spoon svg{width:93%;height:93%;pointer-events:none}
+#spoon.mixNow{outline:.23em dashed #ed8c47;outline-offset:.2em}
+#spoonDots{color:#6740ab;gap:.4em;min-height:2.1em}
+#spoonDots svg{width:1.3em}
+#served svg{width:12em;height:12em;animation:bob 2s infinite}
+#served div{font-size:1.3em}
+.flyingFood{position:fixed;width:3em;height:3em;pointer-events:none}
+@media(max-aspect-ratio:1.35){#farmDock{font-size:.88em;gap:.38em}#farmDock button{padding:0 .49em}#foodList button{font-size:.87em}}
+@media(max-aspect-ratio:1/1){#farmDock{flex-wrap:wrap;max-width:76vw}#cook{font-size:.78em}#worktop{flex-wrap:wrap}#worktop .recipe{width:42%}}
+

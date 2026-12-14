@@ -9,6 +9,7 @@ with sync_playwright() as pw:
   p.goto(Path('index.html').resolve().as_uri())
   p.wait_for_timeout(800)
   print(auto,p.evaluate('[theme.currentTime,theme.paused,theme.loop,theme.volume]'))
+  p.tap('#alphabet')
   p.tap('#lesson')
   p.wait_for_function('theme.currentTime>0 && theme.volume<0.1 && voice.currentTime>0')
   print('voice',p.evaluate('[theme.currentTime,theme.volume,voice.currentTime]'))

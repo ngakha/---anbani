@@ -6,6 +6,7 @@ with sync_playwright() as pw:
  p.on('pageerror',lambda e:print('ERROR',e))
  p.goto(Path('index.html').resolve().as_uri())
  p.evaluate('document.fonts.ready')
+ p.click('#alphabet')
  p.click('#play-trace')
  p.click('#word')
  p.wait_for_timeout(400)

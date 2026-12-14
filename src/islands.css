@@ -1,0 +1,51 @@
+﻿body:is(.hub,.math,.chicks,.carrots,.compare) #logo{visibility:hidden}
+.hub #stage{background:linear-gradient(#68d5ff,#d8faff 54%)}
+.hub h1,.math h2{position:absolute;top:6%;font-size:2.25em;letter-spacing:-.03em;paint-order:stroke fill;-webkit-text-stroke:.2em white;filter:drop-shadow(0 .09em 0 #397abd4d);color:#784aec;margin:0}
+.hub h1 span{color:#fd5668}
+.bay{position:absolute;top:21%;width:min(45vw,66vh);height:auto;background:none;box-shadow:none;flex-direction:column;gap:0}
+.bay>svg{width:100%;height:auto;overflow:visible;animation:bob 4.5s infinite}
+#alphabet{right:51%}#numbers{left:51%}
+#numbers>svg{animation-delay:-2.25s}
+.bay span,#sailor span{display:flex;align-items:center;justify-content:center;border-radius:3em;font-size:1.4em;background:#8b51eb;color:white;border:.14em solid white;padding:.25em .8em;box-shadow:0 .18em #5c40ba,0 .32em .7em #0d5ba944;gap:.35em;margin-top:-.9em;z-index:1}
+#numbers span{background:#ff7060;box-shadow:0 .18em #d84155,0 .32em .7em #0d5ba944}
+.bay span svg{width:.8em}
+#sailor{position:absolute;bottom:-3%;background:none;box-shadow:none;height:26%}
+#sailor svg{height:100%;width:auto;animation:bob 3s infinite}
+#sailor span{font-size:1em;background:white;color:#643fc8;box-shadow:0 .18em #74aed4}
+#activities{display:flex;gap:2em;align-items:center;justify-content:center}
+#activities button{width:13em;height:14em;flex-direction:column;border-radius:2.2em;gap:1.2em;box-shadow:0 .4em #ad94e2,0 1em 2em #34619d44}
+#activities svg{width:8.5em;height:8.5em;animation:bob 3s infinite}
+.math h2{top:12%;font-size:1.8em}
+#countLesson{bottom:9%}
+#mathPanel{position:absolute;top:19%;height:70%;width:min(85%,122vh);background:#fffcf4;border-radius:2.6em;box-shadow:0 .5em #b498f4,0 1em 2em #34619d38;border:.35em solid #e8d5ff;display:flex;align-items:center;justify-content:space-evenly;flex-direction:column}
+#task,#patch,#result{display:flex;align-items:center;justify-content:center;gap:1em}
+.chicks #task,#patch{flex-wrap:wrap;max-width:41em}
+#task .object{position:relative;background:none;box-shadow:none;width:7em;height:7em}
+#task .object svg,#rabbit svg{width:100%;height:100%}
+.object b{position:absolute;right:-.12em;top:0;font-size:1.35em;background:#754ae6;color:white;padding:.2em;border-radius:50%;width:1.9em}
+.chicks .object:disabled svg{opacity:.67}
+#result button,.pile strong,#rabbit strong{font:900 2.6em/1 Round,Arial;color:white;background:#8458ee;width:2em;height:1.8em;box-shadow:0 .1em #6437bf;border-radius:.5em}
+#result button.hinted{background:#10bb80;box-shadow:0 .1em #008462}
+#rabbit{width:11em;display:grid;place-items:center;gap:.7em}
+#rabbit strong{font-size:2em;width:4em;text-align:center;padding:.35em}
+#patch{max-width:24em;gap:.6em}
+#patch .object{width:5.3em;height:5.3em;background:#ffedae;border-radius:1.1em}
+#result i{background:#e5dbff;width:1.8em;height:1.8em;border-radius:50%}#result i.full{background:#0ac896}
+.compare #task{gap:1.6em}
+.pile{width:19em;height:17em;flex-direction:column;background:#ffecc6;border-radius:1.8em;box-shadow:0 .36em #f2bc78;justify-content:space-evenly}
+.pile div{display:flex;justify-content:center;flex-wrap:wrap;max-width:17em}
+.pile svg{width:3.36em;height:3.36em}
+.pile strong{padding:.26em;display:grid;place-items:center;font-size:2em}
+.compare #result{display:none}
+@media(max-aspect-ratio:1/1){.hub h1{top:17%}.bay{top:33%}#sailor{bottom:6%;height:20%}#activities{gap:1em;font-size:.87em}#mathPanel{font-size:.85em;height:55%;top:23%}.math h2{top:22%}#countLesson{bottom:20%}}
+@media(min-aspect-ratio:1/1){.hub h1{top:8%;font-size:2em;left:45%;transform:translateX(-50%)}}
+
+#boat{position:relative;height:100%;animation:bob 4s infinite}
+#boat:after{content:'';position:absolute;bottom:0;left:-20%;width:140%;height:21%;background:linear-gradient(#ffd55d 20%,#fa6847 20% 60%,#cc413e 60%);border-radius:6% 6% 50% 50% / 10% 10% 100% 100%;box-shadow:0 6px 0 #beffff}
+#boat svg{animation:none}
+#sailor{bottom:2%;height:24%;gap:2em}
+.hub h1{left:50%}
+:is(.carrots,.chicks,.compare) #logo{display:none}
+:is(.carrots,.chicks,.compare) #back{margin-right:auto}
+@media(max-aspect-ratio:1.55){:is(.carrots,.chicks,.compare) #prompt{font-size:1em;left:42%;transform:translateX(-50%)}}
+@media(max-aspect-ratio:1/1){.hub h1{white-space:nowrap;transform:translateX(-50%)}}

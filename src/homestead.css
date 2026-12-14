@@ -1,0 +1,77 @@
+.hub #animals{left:20%}.hub #logicBay{left:50%}.hub #ranchBay{left:80%;top:54%}
+.hub #ranchBay span{background:#ed8444;box-shadow:0 .18em #be5626}
+.hub #sailor{left:4%;bottom:3%;height:15%;gap:.4em}
+.hub #sailor span{font-size:.78em;padding:.32em .7em}
+.hub #music{left:auto;right:3%}
+.ranch #stage{background:linear-gradient(#8de3ff 20%,#9bdb65 24%,#75ce51);overflow:hidden}
+#farmFrame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,163.64vh);height:min(100vh,61.111vw);font-size:min(1.6vw,2.62vh)}
+#pasture,#ranch,#fxLayer{position:absolute;inset:0}
+#pasture>svg{width:100%;height:100%;display:block;overflow:visible}
+#fxLayer,#pasture{pointer-events:none}
+#fxLayer>div{position:absolute;display:grid;place-items:center;font-size:1.4em;font-weight:bold;color:#6f3481;text-shadow:2px 3px white}
+#fxLayer svg{width:90%;height:90%}
+#ranch button.fieldObject{position:absolute;transform:translate(-50%,-50%);transform-origin:0 0;box-shadow:none;background:none;min-width:0;gap:0;display:block}
+#ranch button.fieldObject>svg,#ranch button.fieldObject span svg{width:100%;height:100%;overflow:visible;display:block}
+#ranch .fieldObject svg{pointer-events:none}
+#farmHouse,#glass,#windmill{filter:drop-shadow(0 5px 3px #48812b2d)}
+#ranch .fieldMark{position:absolute;display:grid;place-items:center;top:-5%;left:62%;width:34%;aspect-ratio:1;background:#fffef0;border:3px solid white;box-shadow:0 .14em #51994faa,0 .25em .42em #3e5e3133;border-radius:50%;padding:.13em}
+#ranch .gardenPlant{position:absolute;inset:-9% 18% 14% 12%;pointer-events:none;transform-origin:center bottom}
+#ranch .stage0{inset:13% 30% 24% 23%}
+#ranch .stage2{inset:-31% 13% 9% 4%}
+@keyframes growPlant{0%{scale:.38}75%{scale:1.12}}
+#ranch .stock .fieldMark{width:29%;top:5%;left:68%}
+#ranch .farmBody{position:absolute;inset:24% 14% 5% 6%;animation:walkFarm 5.6s infinite ease-in-out}
+#ranch .stock1 .farmBody,#ranch .stock2 .farmBody{animation-delay:-2.1s;inset:15% 5% 5% 0}
+#ranch .stock3 .farmBody{animation-delay:-4.3s}
+#ranch .shelter{position:absolute;width:72%;height:67%;top:-15%;left:4%}
+@keyframes walkFarm{0%,100%{translate:-5% 0}28%{translate:0 -6%;rotate:2deg}50%{translate:12% 0}75%{translate:5% -4%;rotate:-3deg}}
+.blades{transform-origin:84px 74px;animation:millTurn 8s linear infinite}
+@keyframes millTurn{to{rotate:360deg}}
+.butterfly{animation:floatFarm 6s ease-in-out infinite}
+.butterfly:nth-last-child(2){animation-delay:-2s}.butterfly:last-child{animation-delay:-4s}
+@keyframes floatFarm{33%{translate:42px -35px}68%{translate:75px 4px}}
+.ripples{animation:flowFarm 3s ease-in-out infinite}
+@keyframes flowFarm{50%{opacity:.35;translate:16px 0}}
+#ranch .fieldHint{filter:drop-shadow(0 0 7px white) drop-shadow(0 0 12px gold)}
+#ranch button.site{border-radius:50%;background:#fffce7;color:#0d9254;font-size:2em;border:4px dashed #25a969;box-shadow:0 .12em #39884855}
+#fieldQuest{position:absolute;top:2%;left:50%;transform:translateX(-50%);width:44%;height:10%;background:white;gap:.49em;box-shadow:0 .25em #93c8ed}
+#fieldQuest .farmFox{width:13%;height:95%;display:grid;place-items:center}
+#fieldQuest>svg{width:12%;height:86%}
+#fieldQuest .farmFox svg{width:100%;height:100%}
+#fieldQuest b{border-radius:2em;background:#ffe36c;padding:.25em .55em;white-space:nowrap}
+#farmDock{position:absolute;display:flex;align-items:center;justify-content:center;gap:.68em;bottom:3%;padding:.46em .62em;border-radius:2em;background:#fff9ea;box-shadow:0 .25em #d59c57,0 .46em 1em #44854a55}
+#farmDock button{height:3.45em;font-size:.95em;padding:.16em .8em .16em .5em;background:#ffe3a5;box-shadow:inset 0 -.19em #f8bb63}
+#farmDock button svg{height:2.45em;width:2.45em}
+#farmDock #barnMenu{background:#c9f4ec;box-shadow:inset 0 -.19em #7ecdbd}
+#farmDock #pantry{background:#ffdbc8;box-shadow:inset 0 -.19em #faaf94}
+#farmDock #askFox{background:#9160ed;color:white;box-shadow:inset 0 -.19em #7240cf}
+#farmDock #askFox svg{width:1.55em}
+#farmPanel{border:.35em solid #efdaff;width:min(80vw,45em);box-shadow:0 .28em #7950be}
+#farmPanel .panelTitle{font-size:1.35em;margin:.25em 0 1em}
+#farmPanel #choices{display:flex;gap:1.12em .85em;justify-content:center;flex-wrap:wrap}
+#farmPanel #choices button{position:relative;flex-direction:column;gap:.32em;width:8.2em;height:7.5em;border-radius:1.4em;font-size:.91em;background:#f4eeff;box-shadow:0 .26em #dfd2f8}
+#farmPanel #choices svg{width:4.8em;height:4.6em}
+#farmPanel #choices .lockedBuilding svg,#farmPanel .noItems{opacity:.62}
+#farmPanel #choices small{font-size:.8em;top:-.28em;right:-.28em;bottom:auto}
+#farmPanel .seedSelected{outline:.22em solid #ffc03b}
+#farmPanel #fieldClose{margin:1.8em auto 0;padding:0 1em;color:white;background:#7644de;box-shadow:0 .18em #5330ae}
+#farmPanel .babyQuiz{width:100%}
+#farmPanel #choices button.letterQuiz{width:2.2em;height:2.2em;font-size:2.8em;padding-bottom:.22em}
+@media(max-aspect-ratio:1/1){#farmFrame{font-size:1.56vw}.hub #ranchBay{top:51%}.hub #sailor{left:42%;bottom:5%;height:14%}}
+@media(prefers-reduced-motion:reduce){#pasture *,#ranch *{animation:none!important}}
+.ranch #house{display:none}
+.ranch #score{font-size:1em}
+#farmFrame{isolation:isolate}
+#ranch #fieldQuest{z-index:3;left:49%;width:41%;font-size:.95em}
+#ranch #fieldQuest .farmFox{overflow:hidden}
+#ranch .fieldObject.site{z-index:5}
+#ranch .plot .fieldMark{left:62%;top:1%}
+#ranch .growHere .gardenPlant{animation:growPlant .55s ease-out}
+#ranch .stock.fed .farmBody{animation:eating .62s ease-in-out 2,walkFarm 5.6s 1.25s infinite ease-in-out}
+@keyframes eating{50%{scale:1.03;rotate:-8deg;translate:0 6%}}
+#ranch .fieldHint .fieldMark{animation:highlightMark 1s ease-in-out 4}
+@keyframes highlightMark{50%{box-shadow:0 0 0 .35em #ffe23b;scale:1.15}}
+
+@media(max-aspect-ratio:1.42){.ranch #farmFrame{top:49%}#ranch #fieldQuest{top:5%;font-size:.86em}#ranch #windmill{top:27%!important;height:21%!important}}
+@media(max-aspect-ratio:1.25){#ranch #fieldQuest{top:0}}
+@media(min-aspect-ratio:1.7){#farmDock{bottom:1.7%;font-size:.94em}}

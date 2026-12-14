@@ -1,0 +1,32 @@
+﻿.hub .bay{width:min(33vw,51vh);top:26%}
+.hub #alphabet{right:auto;left:.5%}
+.hub #numbers{left:33.5%}
+.hub #artBay{left:66.5%}
+#artBay span{background:#08ae84;box-shadow:0 .18em #087a75,0 .32em .7em #0d5ba944}
+.hub .bay span{font-size:1.16em;padding:.34em .85em}
+@media(min-aspect-ratio:1.55){.hub #alphabet{left:calc(50% - 76.5vh)}.hub #numbers{left:calc(50% - 25.5vh)}.hub #artBay{left:calc(50% + 25.5vh)}}
+@media(max-aspect-ratio:1/1){.hub .bay{top:36%}}
+:is(.studio,.spot,.blend,.match,.sequence) #logo{display:none}
+:is(.studio,.spot,.blend,.match,.sequence) #back{margin-right:auto}
+.studio h2{position:absolute;top:9%;color:#7945dd;font-size:1.95em;paint-order:stroke fill;-webkit-text-stroke:.2em white;filter:drop-shadow(0 .09em 0 #397abd4d)}
+.studio #activities{gap:1.25em;font-size:.88em}
+.studio #activities button{width:12.2em}
+#studioLesson{bottom:9%}
+#artPanel{position:absolute;top:19%;display:flex;align-items:center;justify-content:space-evenly;flex-direction:column;width:min(85vw,124vh);height:70%;border:.4em solid #dfcfff;background:#fffdf7;border-radius:2em;box-shadow:0 .42em #ab95ea,0 .8em 2em #23658f45}
+#sample,#tray{display:flex;align-items:center;justify-content:center;gap:1.5em}
+#artPanel button{width:8.5em;height:8.5em;background:#f2eeff;border-radius:1.4em;box-shadow:0 .3em #d6ccf6;touch-action:none}
+#artPanel button svg{width:80%;height:80%;pointer-events:none}
+#artPanel button.picked{outline:.27em solid #ffbb25;background:#fff6cd;z-index:2}
+#artPanel button.suggest{outline:.25em dashed #6e45ce}
+#artPanel button:disabled{box-shadow:none;background:#ddffeb;scale:1}
+.spot #sample{font-size:1.65em;gap:.55em}
+.spot #sample svg{width:3.1em}
+.blend #sample{font-size:2em;gap:.6em}
+.blend #sample div{width:3.1em;height:3.1em;display:grid;place-items:center;border:.08em dashed #c1afe8;background:#f7f0ff;border-radius:50%}
+.blend #sample #paintResult{border:0;background:#e7f9ef}
+.blend #sample svg{width:80%;height:80%}
+.sequence #sample{gap:.48em}
+.sequence #sample button{width:4.8em;height:4.8em;min-width:0;background:white;box-shadow:none}
+.sequence #sample #gap{background:#f3eaff;border:.18em dashed #997adc}
+@media(max-aspect-ratio:1.5){:is(.studio,.spot,.blend,.match,.sequence) #prompt{font-size:1.1em;left:44%}}
+@media(max-aspect-ratio:1/1){#artPanel{height:52%;top:24%;font-size:.84em}.studio #activities{display:grid;grid-template-columns:1fr 1fr}.studio h2{top:16%}}

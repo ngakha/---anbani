@@ -1,0 +1,25 @@
+Animal recordings via Wikimedia Commons. Edited for duration, fades, volume and MP3 conversion. Each adapted recording is shared under its indicated license.
+
+audio/call0.mp3 — Perro ladrando.ogg — Armartinell
+https://commons.wikimedia.org/wiki/File:Perro_ladrando.ogg
+CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+
+audio/call1.mp3 — Audio file of cat meowing.ogg — Yair Haklai
+https://commons.wikimedia.org/wiki/File:Audio_file_of_cat_meowing.ogg
+CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+
+audio/call2.mp3 — Mudchute cow 1.ogg — Secretlondon
+https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg
+CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+
+audio/call3.mp3 — Mudchute sheep 1.ogg — Secretlondon
+https://commons.wikimedia.org/wiki/File:Mudchute_sheep_1.ogg
+CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+
+audio/call4.mp3 — Single Frog Croak.oga — MichaeltheFox8621
+https://commons.wikimedia.org/wiki/File:Single_Frog_Croak.oga
+CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+
+audio/call5.mp3 — Rooster crowing.ogg — Filo gèn'
+https://commons.wikimedia.org/wiki/File:Rooster_crowing.ogg
+CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/

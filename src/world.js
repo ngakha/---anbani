@@ -20,13 +20,14 @@ function soundQueue(keys){
 }
 function repeatVoice(){if(mute){voice.pause();return}if(!main.hidden)say(i);else if(sounds.length)soundQueue(sounds);else say('map')}
 function resetView(k){
+ attempted=new Set();
  clearTimeout(timer);clearTimeout(winTimer);dragCleanup();stopDemo();voice.onended=null;voice.pause();pid=null;mode=k;finished=false;
  document.body.className=k==='map'?'island':k;
- $('back').hidden=k==='map';main.hidden=true;$('world').hidden=k!=='map';
+ setupBack($('back'));$('back').hidden=false;main.hidden=true;$('world').hidden=k!=='map';
  stage.hidden=false;stage.innerHTML='';$('cheer').hidden=true;save();
 }
 function action(parent,id,html,fn,cls=''){
- let b=button(parent,'',fn);b.removeAttribute('aria-label');b.id=id;b.className=cls;b.innerHTML=html;return b
+ let b=button(parent,'',fn);b.removeAttribute('aria-label');b.id=id;b.className=cls;if(id==='toMap')setupBack(b);else b.innerHTML=html;return b
 }
 const foxArt=$('fox').innerHTML;
 function avatar(){
@@ -34,7 +35,7 @@ function avatar(){
 }
 $('world').innerHTML='<svg viewBox="0 0 1360 900" preserveAspectRatio="none">'+landscape()+'</svg>';
 function map(announce=true){
- guided=false;resetView('map');
+ returnArea='alphabet';guided=false;resetView('map');
  Object.keys(games).forEach((k,j)=>{
  let b=action('stage','play-'+k,illustration(k)+'<span>'+games[k]+'</span>',()=>play(k),'place');
  b.style.left=[25,50,75][j%3]+'%';b.style.top=[24,49,74][Math.floor(j/3)]+'%';b.style.animationDelay=-j*.4+'s';
@@ -43,7 +44,7 @@ function map(announce=true){
  const home=action('stage','myPet',avatar()+'<span></span>',()=>room());home.lastChild.textContent=state.names[state.pet];
  if(announce)speak('map');else sounds=['map']
 }
-$('back').onclick=()=>map();$('house').onclick=()=>room();
+$('house').onclick=()=>room();
 function lesson(){
  const k=course[state.step];
  play(k,true)
@@ -112,7 +113,7 @@ function play(k,g=false){
  const a=document.createElement('div');a.id='answers';stage.append(a);
  choices.forEach((v,j)=>{
  const b=action('answers','choice'+j,(sea?svg(fishArt([red,blue,'#ff9c34'][j])):'')+'<em>'+letters[v][0]+'</em>',()=>{
- if(finished||a.classList.contains('busy'))return;if(v===target){a.classList.add('busy');b.classList.add('pop');timer=setTimeout(success,330)}else miss(b)
+ if(finished||a.classList.contains('busy'))return;remember('letter',target,v===target);if(v===target){a.classList.add('busy');b.classList.add('pop');timer=setTimeout(success,330)}else miss(b)
  },'choice');
  b.style.setProperty('--c',[red,purple,'#00ad97'][j]);b.style.animationDelay=-j+'s';
  if(dark)b.style.marginTop=[-10,15,-4][j]+'vh';
@@ -204,4 +205,5 @@ function room(announce=true){
  });
  if(announce)speak('room');else sounds=['room']
 }
-map(false);
+
+

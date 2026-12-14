@@ -1,0 +1,72 @@
+﻿from pathlib import Path
+from playwright.sync_api import sync_playwright
+import math
+with sync_playwright() as pw:
+ b=pw.chromium.launch(channel='chrome',headless=True)
+ p=b.new_page(viewport={'width':1280,'height':800},has_touch=True)
+ errors=[]
+ p.on('pageerror',lambda e:errors.append(str(e)))
+ p.set_default_timeout(3500)
+ p.goto(Path('index.html').resolve().as_uri())
+ ev=p.evaluate
+ tap=p.tap
+ tap('#ranchBay')
+ tap('#sound')
+ tap('#openCook')
+ p.screenshot(path='kitchen.png')
+ tap('#recipe0')
+ tap('#ingredient7')
+ assert ev("$('stock0').classList.contains('cookGuide')")
+ tap('#stock0');tap('#stock0')
+ tap('#openCook');tap('#ingredient7');tap('#ingredient8')
+ tap('#stock1');tap('#stock1')
+ tap('#openCook')
+ assert ev('state.garden.bag[7]===1&&state.garden.kitchen.added[7]===1')
+ tap('#ingredient8')
+ tap('#spoon')
+ p.reload()
+ tap('#sound')
+ tap('#ranchBay')
+ tap('#openCook')
+ assert ev('state.garden.kitchen.turns===1')
+ tap('#spoon');tap('#spoon')
+ assert ev('state.garden.bag[7]===0&&state.garden.bag[8]===0&&state.stars===4')
+ tap('#cookAgain');tap('#recipe1')
+ tap('#ingredient0')
+ assert ev("$('bed0').classList.contains('cookGuide')")
+ for n in range(5):tap('#bed0')
+ assert ev("$('bed0').classList.contains('cookGuide')")
+ for n in range(5):tap('#bed0')
+ tap('#openCook');tap('#ingredient0');tap('#ingredient0');tap('#ingredient1')
+ for n in range(5):tap('#bed0')
+ tap('#openCook');tap('#ingredient1')
+ assert ev("$('spoon').classList.contains('mixNow')")
+ p.screenshot(path='tools/mixing.png')
+ rect=p.locator('#spoon').bounding_box()
+ c=p.context.new_cdp_session(p)
+ for j in range(33):
+  t=j*math.pi/16
+  x=rect['x']+rect['width']*(.5+.32*math.cos(t))
+  y=rect['y']+rect['height']*(.5+.32*math.sin(t))
+  c.send('Input.dispatchTouchEvent',dict(type='touchMove' if j else 'touchStart',touchPoints=[dict(x=x,y=y)]))
+ c.send('Input.dispatchTouchEvent',dict(type='touchEnd',touchPoints=[]))
+ assert ev('state.garden.kitchen.made[1]===1 && state.garden.bag[0]===0 && state.garden.bag[1]===0')
+ for i,ids in [(2,[2,2,8]),(3,[4,5,3])]:
+  ev('state.garden.bag.fill(4)')
+  tap('#cookAgain');tap('#recipe'+str(i))
+  for j in ids:tap('#ingredient'+str(j))
+  for k in range(3):tap('#spoon')
+  assert ev('state.garden.kitchen.made['+str(i)+']===1')
+ tap('#leaveCook')
+ for w,h in [(1366,768),(1024,768),(1280,800)]:
+  p.set_viewport_size(dict(width=w,height=h))
+  for sel in ['#farmDock button','#cook button','#cook button']:
+   assert ev("""sel=>[...document.querySelectorAll(sel)].every(b=>{const r=b.getBoundingClientRect();return r.x>0&&r.right<innerWidth&&r.y>0&&r.bottom<innerHeight&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})""",sel)
+   if sel.startswith('#farm'):tap('#openCook')
+   elif ev("!!$('recipe3')"):tap('#recipe3')
+   else:tap('#cookBook')
+  tap('#leaveCook')
+  print(w,'ok')
+ print('errors',errors)
+ assert not errors
+ b.close()
