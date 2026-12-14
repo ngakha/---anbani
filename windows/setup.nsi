@@ -1,6 +1,6 @@
 ﻿Unicode true
 !include "MUI2.nsh"
-Name "ფუნჯი და მეგობრები"
+Name "სანდრის სამყარო"
 OutFile "${OUTPUT}"
 RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\Programs\Funji"
@@ -9,15 +9,15 @@ ManifestDPIAware true
 !define MUI_ICON "Funji.ico"
 !define MUI_UNICON "Funji.ico"
 !define MUI_ABORTWARNING
-!define MUI_WELCOMEPAGE_TITLE "ფუნჯი და მეგობრები"
-!define MUI_WELCOMEPAGE_TEXT "თამაში თქვენს კომპიუტერზე დაინსტალირდება.$\r$\n$\r$\nსამუშაო მაგიდაზე გამოჩნდება ფუნჯის ხატულა. ის თამაშს ნაგულისხმევ ბრაუზერში გახსნის.$\r$\n$\r$\nთამაში გაშვებისას GitHub-ზე განახლებას შეამოწმებს. ინტერნეტის გარეშეც შეგიძლიათ თამაში."
+!define MUI_WELCOMEPAGE_TITLE "სანდრის სამყარო"
+!define MUI_WELCOMEPAGE_TEXT "თამაში თქვენს კომპიუტერზე დაინსტალირდება.$\r$\n$\r$\nსამუშაო მაგიდაზე გამოჩნდება თამაშის ხატულა. ის თამაშს ნაგულისხმევ ბრაუზერში გახსნის.$\r$\n$\r$\nთამაში გაშვებისას GitHub-ზე განახლებას შეამოწმებს. ინტერნეტის გარეშეც შეგიძლიათ თამაში."
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_RUN
 !define MUI_FINISHPAGE_RUN_FUNCTION StartFunji
 !define MUI_FINISHPAGE_RUN_TEXT "თამაშის გახსნა"
 !define MUI_FINISHPAGE_TITLE "თამაში მზადაა!"
-!define MUI_FINISHPAGE_TEXT "შემდეგში თამაში სამუშაო მაგიდაზე ფუნჯის ხატულით გახსენით."
+!define MUI_FINISHPAGE_TEXT "შემდეგში თამაში სამუშაო მაგიდაზე „სანდრის სამყაროს“ ხატულით გახსენით."
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
@@ -33,6 +33,9 @@ ManifestDPIAware true
 Section "Funji"
  SetShellVarContext current
  SetOutPath "$INSTDIR"
+ IfFileExists "$INSTDIR\Funji.html" 0 +3
+ Delete "${DESK}\ფუნჯი და მეგობრები.lnk"
+ Delete "${MENU}\ფუნჯი და მეგობრები.lnk"
  File "Funji.ico"
  File "Funji.png"
  File "dist\Funji.html"
@@ -41,10 +44,10 @@ Section "Funji"
  CreateDirectory "${DESK}"
  CreateDirectory "${MENU}"
  !endif
- CreateShortcut "${DESK}\ფუნჯი და მეგობრები.lnk" "$INSTDIR\Funji.html" "" "$INSTDIR\Funji.ico"
- CreateShortcut "${MENU}\ფუნჯი და მეგობრები.lnk" "$INSTDIR\Funji.html" "" "$INSTDIR\Funji.ico"
+ CreateShortcut "${DESK}\სანდრის სამყარო.lnk" "$INSTDIR\Funji.html" "" "$INSTDIR\Funji.ico"
+ CreateShortcut "${MENU}\სანდრის სამყარო.lnk" "$INSTDIR\Funji.html" "" "$INSTDIR\Funji.ico"
  !ifndef TEST_INSTALL
- WriteRegStr HKCU "${UNKEY}" "DisplayName" "ფუნჯი და მეგობრები"
+ WriteRegStr HKCU "${UNKEY}" "DisplayName" "სანდრის სამყარო"
  WriteRegStr HKCU "${UNKEY}" "DisplayIcon" "$INSTDIR\Funji.ico"
  WriteRegStr HKCU "${UNKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
  WriteRegStr HKCU "${UNKEY}" "InstallLocation" "$INSTDIR"
@@ -57,8 +60,8 @@ Function StartFunji
 FunctionEnd
 Section "Uninstall"
  SetShellVarContext current
- Delete "${DESK}\ფუნჯი და მეგობრები.lnk"
- Delete "${MENU}\ფუნჯი და მეგობრები.lnk"
+ Delete "${DESK}\სანდრის სამყარო.lnk"
+ Delete "${MENU}\სანდრის სამყარო.lnk"
  Delete "$INSTDIR\Funji.html"
  Delete "$INSTDIR\Funji.ico"
  Delete "$INSTDIR\Funji.png"

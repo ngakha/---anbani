@@ -1,6 +1,6 @@
-﻿# ფუნჯი და მეგობრები Windows-ზე
+﻿# სანდრის სამყარო Windows-ზე
 
-[ჩამოტვირთეთ Funji-Setup.exe](https://raw.githubusercontent.com/ngakha/---anbani/feature/windows-installer/windows/Funji-Setup.exe)
+[ჩამოტვირთეთ Funji-Setup.exe](https://raw.githubusercontent.com/ngakha/---anbani/main/windows/Funji-Setup.exe)
 
 ინსტალერი მიმდინარე მომხმარებლისთვის აყენებს თამაშს და ქმნის შორტქათებს Desktop-სა და Start მენიუში. ფაილები ინახება `%LOCALAPPDATA%\Programs\Funji` საქაღალდეში. წაშლა შესაძლებელია Windows-ის Installed apps მენიუდან. ინსტალერს ციფრული ხელმოწერა არ აქვს.
 
