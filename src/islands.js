@@ -43,6 +43,7 @@ function hub(announce=true){
  action('stage','artBay',studioBay()+'<span>ფერები და ფორმები '+icon('next')+'</span>',studioMap,'bay');
  action('stage','animals',animalBay()+'<span>ცხოველები '+icon('next')+'</span>',animalMap,'bay');
  action('stage','logicBay',logicBay()+'<span>ლოგიკა '+icon('next')+'</span>',logicMap,'bay');
+ action('stage','ranchBay',orchard.island()+'<span>ჩემი ფერმა '+icon('next')+'</span>',farmstead.start,'bay');
  action('stage','sailor','<div id="boat">'+foxArt.replaceAll('id="','id="sea-').replaceAll('url(#','url(#sea-')+'</div><span>⭐ '+(record.used?.length||record.pending?'გავაგრძელოთ':'გავიმეოროთ')+'</span>',practice);
  if(announce)speak('worlds');else sounds=['worlds']
 }
