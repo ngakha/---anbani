@@ -22,6 +22,7 @@ const farmstead=(()=>{
  const livestock=['ქათამი','ძროხა','ცხვარი','ბაჭია'];
  const z=state.garden??={plots:Array(8).fill(null),bag:Array(10).fill(0),stock:[0,0,0,0],trees:{},seed:0,built:{},decor:{},roof:0,q:0,progress:0};
  const cooking=makeKitchen(z,draw);
+ const market=makeMarket(z,cooking,draw,id=>{placing=id;moving=null;draw()});
  let placing=null,moving=null,effects,wind=null;
  const at=(x,y,width,height)=>'left:'+x/14.4+'%;top:'+y/8.8+'%;width:'+width/14.4+'%;height:'+height/8.8+'%';
  const buttonAt=(id,x,y,width,height,html,title,click,cls='')=>{
@@ -95,7 +96,7 @@ const farmstead=(()=>{
  if(z.decor[i]!==undefined)z.decor[moving]=z.decor[i];else delete z.decor[moving]
  }
  z.decor[i]=placing;placing=null;moving=null;draw();speak('fieldPlace')},'site')
- }else if(v!==undefined)buttonAt('placed'+i,x,y,110,103,mini([a.fence,a.stones,a.flowers][v]),buildings[v],()=>{placing=v;moving=i;draw();speak('putHere')})
+ }else if(v!==undefined)buttonAt('placed'+i,x,y,110,103,mini([a.fence,a.stones,a.flowers,...market.decorations][v]),v<3?buildings[v]:market.products[v-3],()=>{placing=v;moving=i;draw();speak('putHere')})
  }
  beds.forEach(([x,y],i)=>{if(i<6||z.built[6])drawPlot(i,x,y)});
  for(let i=0;i<4;i++)drawAnimal(i);
@@ -108,10 +109,13 @@ const farmstead=(()=>{
  dock('pantry',mini(a.basket),'კალათა',pantry);
  dock('openCook',cooking.chef,'სამზარეულო',cooking.open);
  cooking.guide();
- dock('askFox',icon('sound'),'დავალება',questHelp);
+ dock('market',market.kiosk,'ბაზარი',market.open);
+ market.guide();
+ dock('askFox',icon('sound'),'დავალება',questHelp).setAttribute('aria-label','დავალება');
  sounds=[q[0]]
  }
  function questHelp(){
+ market.stop();
  cooking.stop();
  const q=quests[z.q];placing=null;moving=null;draw();speak(q[0]);
  if(q[2]==='letter'){
@@ -192,7 +196,7 @@ const farmstead=(()=>{
  panel('რა დავთესოთ?');speak('seedBag');
  seeds.slice(0,7).forEach((name,i)=>{
  action('choices','seed'+i,crop(i)+'<span>'+name+'</span>',()=>{
- cooking.stop();z.seed=i;close();draw();speak('gardenItem'+i,'fieldPick')
+ market.stop();cooking.stop();z.seed=i;close();draw();speak('gardenItem'+i,'fieldPick')
  },z.seed===i?'seedSelected':'')
  })
  }
