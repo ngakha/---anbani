@@ -40,6 +40,7 @@ function hub(announce=true){
  stage.innerHTML=seaScene()+'<h1><span>ფუნჯი</span> და მეგობრები</h1>';
  action('stage','alphabet',bay(false)+'<span>ანბანი '+icon('next')+'</span>',()=>map(),'bay');
  action('stage','numbers',bay(true)+'<span>რიცხვები '+icon('next')+'</span>',()=>numberMap(),'bay');
+ action('stage','artBay',studioBay()+'<span>ფერები და ფორმები '+icon('next')+'</span>',studioMap,'bay');
  action('stage','sailor','<div id="boat">'+foxArt.replaceAll('id="','id="sea-').replaceAll('url(#','url(#sea-')+'</div><span>სად წავიდეთ?</span>',()=>speak('worlds'));
  if(announce)speak('worlds');else sounds=['worlds']
 }
@@ -131,10 +132,12 @@ function completeNumber(j,n){
  },1200)
 }
 $('back').onclick=()=>{
- if(mode==='room'){if(returnArea==='math')numberMap();else if(returnArea==='hub')hub();else map()}
- else if(mode==='map'||mode==='math')hub();
+ if(mode==='room'){if(returnArea==='studio')studioMap();else if(returnArea==='math')numberMap();else if(returnArea==='hub')hub();else map()}
+ else if(mode==='map'||mode==='math'||mode==='studio')hub();
+ else if(studioModes.includes(mode))studioMap();
  else if(numberGames.includes(mode))numberMap();
  else map()
 };
 hub(false);
+
 
