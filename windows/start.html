@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ka"><meta charset="utf-8"><title>ფუნჯი და მეგობრები</title>
+<link rel="icon" href="Funji.ico">
+<style>
+body{display:grid;place-content:center;min-height:100vh;margin:0;text-align:center;background:linear-gradient(#94e4ff,#eaffff);font:18px "Segoe UI",sans-serif;color:#543796}
+img{width:145px;filter:drop-shadow(0 7px 0 #4592c344)}
+h1{margin:18px 0 6px;font-size:30px}p{margin:5px}
+button{margin-top:16px;font:inherit;border:0;background:white;border-radius:24px;padding:9px 20px;color:#543796;cursor:pointer}
+</style>
+<body><section><img alt="" src="Funji.png"><h1>ფუნჯი და მეგობრები</h1>
+<p role="status">ვამოწმებ განახლებას…</p>
+<button id="offline">ახლავე ვითამაშოთ</button></section>
+<script type="application/octet-stream" id="bundle">@@game@@</script>
+<script>
+(async()=>{
+ const repo='https://api.github.com/repos/ngakha/---anbani/';
+ const bundled='@@id@@';
+ const status=document.querySelector('p');
+ const pageBytes=()=>Uint8Array.from(atob(document.getElementById('bundle').textContent),c=>c.charCodeAt(0));
+ const decoder=new TextDecoder('utf-8',{fatal:true});
+ const ctrl=new AbortController();
+ let opened=false,local,db;
+ const limit=96*1024*1024;
+ const delay=(ms)=>new Promise(resolve=>setTimeout(resolve,ms));
+ function valid(html){
+  return /^<!doctype html>/i.test(html.trimStart())&&html.slice(0,1024).includes('lang="ka"')&&html.includes('</html>')&&!html.includes('@@'+'data@@');
+ }
+ async function gitId(bytes){
+  const prefix=new TextEncoder().encode('blob '+bytes.byteLength+'\0');
+  const raw=new Uint8Array(prefix.length+bytes.byteLength);
+  raw.set(prefix);raw.set(bytes,prefix.length);
+  const digest=await crypto.subtle.digest('SHA-1',raw);
+  return Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+ }
+ function storeAccess(write,item){
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction('pages',write?'readwrite':'readonly');
+   const store=tx.objectStore('pages');
+   const req=write?store.put(item,'last'):store.get('last');
+   tx.oncomplete=()=>resolve(req.result);
+   tx.onabort=tx.onerror=()=>reject(tx.error);
+  })
+ }
+ async function cached(){
+  db=await new Promise((resolve,reject)=>{
+   const r=indexedDB.open('funji-offline-v1',1);
+   r.onupgradeneeded=()=>r.result.createObjectStore('pages');
+   r.onsuccess=()=>resolve(r.result);
+   r.onerror=()=>reject(r.error)
+  });
+  const item=await storeAccess(false);
+  if(item&&item.base===bundled&&await gitId(item.bytes)===item.id){
+   const html=decoder.decode(item.bytes);
+   if(valid(html))local={id:item.id,html};
+  }
+ }
+ function watchUpdates(current){
+  let busy=false;
+  const check=async()=>{
+   if(busy||document.hidden||!navigator.onLine)return;
+   busy=true;
+   const signal=new AbortController(),alarm=setTimeout(()=>signal.abort(),6000);
+   try{
+    const r=await fetch(repo+'contents/index.html?ref=main',{cache:'no-store',credentials:'omit',redirect:'error',signal:signal.signal});
+    if(!r.ok)return;
+    const info=await r.json();
+    if(!/^[0-9a-f]{40}$/.test(info.sha)||info.sha===current||info.size>limit||info.size<1024)return;
+    clearInterval(clock);
+    const banner=document.createElement('div');
+    banner.style.cssText='position:fixed;inset:auto 12px 12px auto;display:flex;align-items:center;gap:6px;z-index:9999;padding:6px 10px;background:#fff;box-shadow:0 4px 20px #18347855;border-radius:40px';
+    const note=document.createElement('span');
+    note.textContent='განახლება ხელმისაწვდომია';
+    note.style.cssText='font:600 14px Segoe UI,sans-serif;color:#502591';
+    const dismiss=document.createElement('button');
+    dismiss.style.cssText='width:36px;height:36px;min-width:36px;font-size:22px;box-shadow:none;background:#eee5ff';
+    dismiss.textContent='×';dismiss.setAttribute('aria-label','დახურვა');
+    dismiss.onclick=()=>banner.remove();
+    banner.append(note,dismiss);document.body.append(banner);
+    setTimeout(()=>banner.remove(),12000)
+   }catch{}finally{clearTimeout(alarm);busy=false}
+  };
+  const clock=setInterval(check,600000)
+ }
+ function play(html,id){
+  if(opened)return;
+  opened=true;ctrl.abort();db?.close();
+  const game=html||local?.html||decoder.decode(pageBytes());
+  document.open();document.write(game);document.close();
+  watchUpdates(id||local?.id||bundled);
+ }
+ document.getElementById('offline').onclick=()=>play();
+ const ready=Promise.race([cached().catch(()=>{}),delay(1100)]);
+ const fetchFile=async(path,accept,timeout)=>{
+  const alarm=setTimeout(()=>ctrl.abort(),timeout);
+  try{
+   const response=await fetch(repo+path,{cache:'no-store',redirect:'error',credentials:'omit',headers:{Accept:accept},signal:ctrl.signal});
+   if(!response.ok)throw Error('GitHub '+response.status);
+   const bytes=new Uint8Array(await response.arrayBuffer());
+   if(bytes.length>limit)throw Error('Invalid size');
+   return bytes
+  }finally{clearTimeout(alarm)}
+ };
+ try{
+  const meta=JSON.parse(decoder.decode(await fetchFile('contents/index.html?ref=main','application/vnd.github+json',3800)));
+  await ready;
+  if(opened)return;
+  if(!/^[a-f0-9]{40}$/.test(meta.sha)||meta.size>limit||meta.size<1024)throw Error('Invalid version');
+  if(local?.id===meta.sha)return play();
+  if(meta.sha===bundled&&!local)return play();
+  status.textContent='ახალი ვერსია იტვირთება…';
+  const bytes=meta.sha===bundled?pageBytes():await fetchFile('git/blobs/'+meta.sha,'application/vnd.github.raw+json',45000);
+  if(bytes.byteLength!==meta.size||await gitId(bytes)!==meta.sha)throw Error('Incomplete download');
+  const html=decoder.decode(bytes);
+  if(!valid(html))throw Error('Invalid page');
+  if(db)await storeAccess(true,{id:meta.sha,base:bundled,bytes}).catch(()=>{});
+  play(html,meta.sha)
+ }catch(e){
+  await ready;play()
+ }
+})();
+</script>
+</body></html>
