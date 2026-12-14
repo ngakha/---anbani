@@ -1,0 +1,22 @@
+﻿.hub #alphabet,.hub #numbers,.hub #artBay,.hub #animals{width:min(24.5vw,44vh);left:var(--isle);top:30%}
+#alphabet{--isle:1%}#numbers{--isle:25.5%}#artBay{--isle:50%}#animals{--isle:74.5%}
+#animals span{background:#1674db;box-shadow:0 .18em #1951ac,0 .32em .7em #0d5ba944}
+.hub .bay span{font-size:1em;padding:.4em .56em;white-space:nowrap}
+#sailor{height:26%}
+.farm #soundSources{position:absolute;bottom:4%;right:3%}
+#credits{max-width:80%;font-size:.85em}
+#credits pre{user-select:text;white-space:pre-wrap;text-align:left;overflow-wrap:anywhere}
+#hideCredits{float:right}
+:is(.farm,.animalGame) #logo{display:none}
+:is(.farm,.animalGame) #back{margin-right:auto}
+#farmLesson{bottom:9%}
+.animalGame #sample{font-size:1.23em}
+.animalGame #sample button{width:6em;height:6em;z-index:1}
+.animalGame #tray button{width:10em;height:10.5em;flex-direction:column;gap:.18em;font-size:1.02em}
+.animalGame #tray button svg{width:72%;height:72%}
+.animalGame #tray span{font-size:.87em}
+.animalGame #animalPrompt svg{width:90%;height:90%}
+.voices #animalPrompt{color:white;background:linear-gradient(#b688ff,#753be8);border-radius:50%;box-shadow:0 .22em #5b2aa4,0 0 0 .4em #eee1ff}
+.voices #animalPrompt svg{width:56%;height:56%}
+@media(max-aspect-ratio:1/1){.hub #alphabet,.hub #numbers,.hub #artBay,.hub #animals{width:36vw;top:23%;left:11%}.hub #numbers,.hub #animals{left:53%}.hub #artBay,.hub #animals{top:50%}.hub h1{top:12%}#sailor{height:15%}}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:1.25){.hub .bay span{font-size:.9em}}
