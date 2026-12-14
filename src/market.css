@@ -1,0 +1,48 @@
+﻿#farmDock #market{background:#ffe674;box-shadow:inset 0 -.19em #f5b834}
+#farmDock #market.cashReady{outline:.2em solid #2db87d}
+.ranch #farmDock{font-size:.87em;gap:.46em}
+.ranch #farmDock button{padding-right:.6em;padding-left:.4em}
+.ranch #farmDock #askFox span{display:none}
+.ranch #farmDock #askFox{padding:.5em}
+.spinner{transform-origin:50px 43px;animation:millTurn 4s linear infinite}
+#farmPanel:has(#bazaar){width:min(82vw,48em);background:#fff9ed;border:.3em solid #fff8db;box-shadow:0 .34em #b66443;padding:0;overflow:auto}
+#bazaar{padding:0 1.3em 1.45em}
+#bazaar:before{display:block;margin:0 -1.3em .9em;height:1.55em;content:'';background:repeating-linear-gradient(90deg,#ff6463 0 2.6em,#ffebc5 2.6em 5.2em);box-shadow:0 .24em #e1ad6a66}
+#stallTop,#stallNav,#counter,#payments,#client,#shelf,.goldCoin,.buyPreview{display:flex;align-items:center;justify-content:center;gap:.8em}
+#stallTop{justify-content:space-between;color:#75422f;font-size:1.28em}
+#stallTop>svg{width:2.6em;height:2.6em}
+.goldCoin{gap:.28em;background:#ffe89b;color:#824b00;padding:.21em .58em;border-radius:3em;min-width:3em}
+.goldCoin svg{width:1.5em;height:1.5em}
+#counter{min-height:15em;gap:1em;margin:.65em 0 1.4em}
+#client,#shelf,#hearOrder,#counter .decorItem,.buyPreview{flex-direction:column}
+#client{width:34%}
+#hearOrder{height:auto;background:transparent;box-shadow:none}
+#hearOrder>svg{width:10em;height:10em;animation:bob 3s ease-in-out infinite}
+#hearOrder>span{display:flex;align-items:center;background:white;padding:.22em .5em;border-radius:2em;gap:.5em;box-shadow:0 .2em #efdba8}
+#shelf{width:52%;gap:1em}
+#shelf .goods{background:#fff;width:100%;height:5.2em;box-shadow:0 .23em #e5ccac;padding:.5em 1em;border-radius:1.45em}
+#shelf .goods>span{display:flex;gap:.15em}
+#shelf .goods>span svg{width:4.2em;height:4.2em}
+#shelf .goods strong{margin-left:auto;font-size:1.28em}
+#shelf small{position:static;display:flex;align-items:center;gap:.1em;font-size:1em;min-width:2em;height:2em;justify-content:center}
+#shelf .enough{background:#aff5cc}
+#shelf .gather{background:#ffe5c6}
+#shelf .gather small{background:#fff8e4}
+#deliver,#confirmBuy,#nextOrder{color:white;background:#15b37c;box-shadow:0 .22em #098663;padding:0 1.1em}
+#deliver svg{width:2em;height:2em}
+#deliver:disabled{background:#cfcacc;box-shadow:0 .2em #b5aeb8}
+#stallNav button{padding:0 .85em;font-size:.93em}
+#stallNav #shopLink,#stallNav #backToOrders{color:white;background:#844be5;box-shadow:0 .22em #6437b2}
+#payments button{height:6.5em;width:6.5em;background:#ffebae;box-shadow:0 .28em #ecc661}
+#payments button svg{width:92%;height:92%;animation:bob 2s infinite}
+#payments button:disabled{background:#e5def9;color:#7d46c7;box-shadow:none}
+#payments b{font-size:2.9em}
+#counter .decorItem{width:18%;height:11.6em;font-size:.9em;background:#fff;border-radius:1.4em;box-shadow:0 .26em #dbc2ad}
+#counter .decorItem>svg{width:6.6em;height:5.2em;overflow:visible}
+#counter .decorItem>span:not(.goldCoin){font-size:.92em}
+#counter .decorItem.expensive{background:#efe9ea}
+#counter .decorItem b{color:#0f9963}
+.buyPreview>svg{height:10em;width:10em}
+@media(max-aspect-ratio:1.5){.ranch #farmDock{font-size:.81em}#bazaar{font-size:.94em}}
+@media(max-aspect-ratio:1/1){#counter,#payments{flex-wrap:wrap}#counter .decorItem{width:28%}#bazaar{font-size:.79em}}
+

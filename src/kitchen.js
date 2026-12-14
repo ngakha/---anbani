@@ -1,4 +1,4 @@
-﻿function makeKitchen(garden,redraw){
+function makeKitchen(garden,redraw){
  const pantry=garden.bag;
  const kitchen=garden.kitchen??={made:[0,0,0,0],index:null,added:{},turns:0,find:null};
  const meals=[
@@ -160,7 +160,12 @@
  paint();if(complete())speak('stir')
  }
  function open(){if(kitchen.index===null)menu();else prepare()}
- return {chef,open,guide,stop:()=>{kitchen.find=null}}
+ function request(i){
+ if(kitchen.index===null){kitchen.index=i;kitchen.added={};kitchen.turns=0}
+ if(i===kitchen.index)prepare();
+ else{menu();$('recipe'+i).classList.add('fieldHint');$('recipe'+i).style.outline='4px solid #ffb936'}
+ }
+ return {chef,dish,request,open,guide,stop:()=>{kitchen.find=null}}
 }
 
 
